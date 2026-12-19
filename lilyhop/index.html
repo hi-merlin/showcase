@@ -1,0 +1,252 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#99e4de"><title>荷塘跳跳棋 · 双人同屏</title><meta name="description" content="和朋友一起跳荷叶！掷骰布阵，每回合掷骰决定最远跳几格，沿直线跳到第一片空叶，看看谁能坚持到最后。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#70d2ce;color:#103e3b;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;overscroll-behavior:none}button,input{font:inherit;color:inherit}button{font-weight:750;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:.45em;border:0;border-radius:99px;touch-action:manipulation;background:none;transition:transform .14s,filter .14s;padding:11px 15px;white-space:nowrap}button:hover:enabled{filter:brightness(1.05);transform:translateY(-2px)}button:active:enabled{transform:translateY(2px)}button:disabled{opacity:.46;cursor:default}button svg{width:22px;height:22px}button:focus-visible{outline:3px solid #075465;outline-offset:4px}body,button{-webkit-tap-highlight-color:transparent}button[hidden],[hidden]{display:none!important}
+#lake{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 48% 42%,#d3f7de 0,#a8e8da 39%,#74d6d6 74%,#43c3cb 110%)}#lake>svg{position:absolute;width:100%;height:100%}.drift{animation:drift 6s ease-in-out infinite alternate}@keyframes drift{to{translate:3px 6px}}#app{position:relative;min-height:100svh;max-width:1770px;margin:auto;padding:0 clamp(16px,4vw,74px);display:grid;grid-template-rows:auto 1fr auto}header{display:flex;justify-content:space-between;align-items:center;padding:20px 0 8px;gap:8px}h1{display:flex;align-items:center;font-size:clamp(1.65rem,2.5vw,2.35rem);letter-spacing:1px;color:#124c41;text-shadow:0 2px #e1fff2;margin:0;font-weight:1000;white-space:nowrap;gap:9px}h1 svg{width:1.4em;height:1.4em}nav{display:flex;gap:9px}nav button,.minor{background:#f9ffeddb;box-shadow:0 3px 0 #23858055,inset 0 2px white}nav button:first-child{width:46px;padding:0}main{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:center;position:relative;align-self:center;padding:4px 0}#pond{width:min(60vw,calc(108svh - 240px),870px);min-width:415px;display:block;overflow:visible;user-select:none;touch-action:manipulation;filter:drop-shadow(0 11px 0px #167d7730) drop-shadow(0 17px 18px #12696426)}.player{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:118px}.player svg{width:clamp(116px,12vw,205px);aspect-ratio:1.18;overflow:visible}.player b{font-size:clamp(22px,2vw,30px);color:#124c41;font-weight:1000}.player span{color:#225e59;font-weight:bold;font-size:1rem;background:#caffef66;border-radius:32px;padding:5px 15px;white-space:nowrap}.player.active span{background:#174e47;color:#fff}.player.active svg{animation:float 1.5s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(-5px)}} 
+#dock{margin:10px auto 26px;width:min(936px,100%);display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 21px;border:3px solid #fffef1;border-radius:29px;background:#fff9e4;box-shadow:0 5px #ceaa74,0 9px #3f8e8366,0 17px 26px #20686030}#msg{flex:1}#msg h2{font-size:clamp(1.3rem,1.75vw,1.6rem);font-weight:950;margin:0 0 3px;line-height:1.38}p{margin:0;line-height:1.58}#hint{color:#45655d}#action,.main{background:linear-gradient(#ffca51,#ffa22b);color:#5b300e;box-shadow:0 4px #bd6014,inset 0 2px 1px #ffe8ac;min-height:52px;padding:12px 22px;font-size:1.125rem;font-weight:950}#actions{display:flex;gap:8px}.minor{background:#e3f0da;color:#265446;border-radius:16px;min-height:48px}.minor svg{width:20px}#dice{width:68px;height:68px;overflow:visible}
+.hit{cursor:pointer;outline:none}.hit:focus-visible .face,.hit:hover .face{stroke:white;stroke-width:6;filter:brightness(1.09)}.hop{animation:hop .33s ease-out;pointer-events:none}@keyframes hop{0%{transform:translate(var(--x),var(--y))}50%{transform:translate(calc(var(--x)*.5),calc(var(--y)*.5 - 60px)) scale(1.18)}100%{transform:translate(0,0)}}.splash{animation:ripple .5s ease-out;pointer-events:none}@keyframes ripple{from{transform:scale(.1);opacity:1}to{transform:scale(1.5);opacity:0}}.wave{animation:drift 4s ease-in-out infinite alternate}dialog{width:min(460px,92vw);border:3px solid #fff;border-radius:28px;padding:24px;color:#124c41;background:#fffbea;box-shadow:0 20px 75px #113b3b55;max-height:90svh}dialog::backdrop{background:#08423eb0;backdrop-filter:blur(4px)}dialog h2{margin:0 0 16px}dialog p{margin:11px 0 16px}dialog .main{width:100%;margin:8px 0 5px}dialog input{width:100%;padding:10px;background:white;border:2px solid #b9ded0;border-radius:12px}dialog .close{float:right;padding:6px;background:#ddedd8}dialog strong{color:#a84b0d}#demo{text-align:center;padding:6px;background:#daf4dc;border-radius:14px}#demo svg{width:95%;display:block;margin:auto}#toast{position:fixed;left:50%;bottom:155px;transform:translateX(-50%);color:white;border-radius:18px;padding:11px 18px;background:#123f39ee;font-weight:bold;text-align:center;width:max-content;max-width:94vw;pointer-events:none}
+@media(max-width:1040px){.minor{padding:11px}#dock{gap:12px;padding:14px}#actions{gap:6px}}
+@media(max-width:820px) and (orientation:portrait), (max-width:680px){
+#app{padding:0 10px;grid-template-rows:auto 1fr auto}header{padding:14px 4px 6px}h1{font-size:clamp(1.25rem,5.8vw,1.85rem);gap:3px}nav{gap:6px}nav button,nav button:first-child{width:39px;height:39px;padding:7px}nav span{display:none}main{grid-template-columns:1fr 1fr;width:100%;gap:10px 2px}#pond{grid-column:1/-1;grid-row:2;min-width:0;width:min(99vw,calc(110svh - 355px),630px);min-width:min(92vw,340px)}.player{display:grid;column-gap:4px;grid-template-columns:auto auto;grid-template-rows:auto auto;gap:0 4px}.player svg{width:clamp(57px,16vw,90px);grid-row:1/3}.player b{font-size:1.15rem}.player span{font-size:.875rem;padding:2px 8px}.player#p1 svg{grid-column:2}.player#p1 b,.player#p1 span{grid-column:1}#dock{padding:10px 12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:9px 8px;margin:5px auto max(17px,env(safe-area-inset-bottom));border-radius:23px;max-width:570px}#msg{grid-column:2/4}#hint{font-size:1rem;line-height:1.4;min-height:2.8em}#msg h2{font-size:1.17rem}#dice{width:48px;height:48px}#action{font-size:1rem;min-height:44px;grid-column:1/3;padding:9px 13px}#actions{grid-column:3;gap:7px}#action[hidden]+#actions{grid-column:1/4;justify-content:center}#action[hidden]+#actions button{flex:1}.minor{min-height:43px;padding:8px 11px;font-size:.94rem;border-radius:25px}#toast{bottom:185px}}
+@media(max-height:600px) and (min-width:681px){#app{padding:0 18px}header{padding:5px 0}h1{font-size:20px}nav button{padding:6px 12px;font-size:14px}#pond{min-width:270px;width:calc(108svh - 155px)}.player svg{width:100px}#dock{margin:2px 0 12px;padding:6px 10px;gap:7px;justify-self:center}#dice{width:42px;height:42px}#msg h2{font-size:18px}#hint{font-size:14px}#action,.minor{min-height:38px;font-size:15px;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#app{grid-template-columns:minmax(0,1fr)}#dock,#msg,main{min-width:0}
+@media(max-width:820px) and (orientation:portrait), (max-width:680px){
+#app{padding:0 8px}#pond{width:min(100%,calc(110svh - 355px),630px);min-width:min(100%,340px)}#dock{grid-template-columns:auto minmax(0,1fr) auto}#action{padding-inline:6px}.minor{padding-inline:9px}#actions{gap:6px}}
+@media(max-width:355px){.minor svg{display:none}#actions button{padding-inline:11px}nav button,nav button:first-child{width:34px;height:34px}}
+.splash{animation-fill-mode:both}@media(prefers-reduced-motion:reduce){.splash{display:none}}
+#toss{position:fixed;inset:0;z-index:30;display:grid;align-content:center;justify-items:center;background:radial-gradient(ellipse at center,#0a493cc9,#062b2e9e);backdrop-filter:blur(3px);pointer-events:auto;color:#fffce4;text-align:center;touch-action:none}
+#thrower,#result{font-size:clamp(1.38rem,3vw,2.18rem);font-weight:950;letter-spacing:.03em;text-shadow:0 3px 1px #11332f}#thrower{font-size:clamp(1.2rem,2.5vw,1.75rem)}#d4{width:min(74vw,50svh,370px);height:auto;filter:drop-shadow(0 12px 5px #031c1c60);display:block}#result{color:#ffec97}
+#dice{cursor:default}#dice.live{cursor:pointer}#action{min-width:8em}#dock{min-height:108px}#dock #msg h2{line-height:1.26}
+@media(max-width:820px){#action{min-width:0}#dock{min-height:0}#dock #msg h2{font-size:1.1rem}}@media(max-width:360px){#hint{font-size:.94rem}#action{font-size:.96rem}}
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<div id="lake" aria-hidden="true"></div>
+<div id="app">
+<header><h1><svg viewBox="-65 -58 130 116"><use href="#lotus"/></svg>荷塘跳跳棋</h1><nav><button id="audio" aria-label="开启音效" title="开启音效"></button><button id="help" aria-label="玩法说明"></button><button id="share" aria-label="分享游戏"></button></nav></header>
+<main>
+<div id="p0" class="player"></div>
+<svg id="pond" viewBox="-512 -462 1024 932" role="group" aria-label="六角荷塘棋盘，共 61 格"><g id="surface"></g><g id="pawns" pointer-events="none"></g></svg>
+<div id="p1" class="player"></div>
+</main>
+<div id="dock"><svg id="dice" viewBox="-50 -55 100 110" aria-label="四面骰"></svg>
+<div id="msg" aria-live="polite"><h2 id="status"></h2><p id="hint"></p></div><button id="action"></button>
+<div id="actions"><button id="undo" class="minor"></button><button id="restart" class="minor"></button></div></div>
+</div>
+<div id="toss" hidden role="status" aria-live="polite"><div id="thrower"></div><canvas id="d4" width="720" height="720" aria-label="旋转的四面骰"></canvas><div id="result"></div></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="dialog" aria-labelledby="modalTitle"><button class="close" aria-label="关闭"></button><h2 id="modalTitle"></h2><div id="content"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const paths={help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.4 2.7Q12 12.4 12 14m0 3v.2"/>',share:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 11l7-5M8 13l7 5"/>',undo:'<path d="M3 9h11a7 7 0 0 1 0 14H9M9 3L3 9l6 6" transform="translate(0 -1)"/>',restart:'<path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',off:'<path d="M2 9h4l5-5v16l-5-5H2zM16 9l6 6m0-6l-6 6"/>',on:'<path d="M2 9h4l5-5v16l-5-5H2zM15 8q4 4 0 8m3-11q7 7 0 14"/>'};
+const icon=n=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">'+paths[n]+'</svg>';
+for(let [id,name] of Object.entries({help:'玩法',share:'分享',undo:'悔棋',restart:'重开'}))$(id).innerHTML=icon(id)+'<span>'+name+'</span>';
+document.querySelector('.close').innerHTML=icon('close');
+const grad=(id,a,b)=>'<linearGradient id="'+id+'" x1=".25" x2=".55" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>';
+const use=(id,tf='')=>'<use href="#'+id+'" transform="'+tf+'"/>';
+const frog=(n,hi,lo,edge)=>grad('skin'+n,hi,lo)+`<g id="frog${n}" stroke="${edge}" stroke-width="3.1" stroke-linejoin="round" fill="url(#skin${n})">
+<ellipse cy="39" rx="45" ry="10" fill="#104a38" stroke="none" opacity=".24"/>
+<path d="M-22 7C-51 1-63 30-37 34Q-46 44-26 41L-10 34M22 7C51 1 63 30 37 34Q46 44 26 41L10 34"/>
+<ellipse cy="13" rx="33" ry="27"/><ellipse cy="18" rx="24" ry="21" fill="#ffefbc" stroke="none"/>
+<path d="M-27 10Q-29 20-23 31C-31 39-24 46-19 42Q-11 46-10 36L-14 21M27 10Q29 20 23 31C31 39 24 46 19 42Q11 46 10 36L14 21"/>
+<path d="M-38 -22C-43 -48 -15 -56 -6 -36Q0 -37 6 -36C15 -56 43 -48 38 -22C62 22 9 22 0 22S-62 22 -38 -22Z"/>
+<path d="M-32 -2Q-37 13 0 17Q37 13 32 -2Q0 6-32-2" stroke="none" fill="#fff7d3" opacity=".84"/>
+${[-1,1].map(i=>`<g transform="translate(${22*i} -28)"><circle r="14" fill="white" stroke-width="2.1"/><ellipse cx="${-i*1.3}" cy="1" rx="8.8" ry="10.5" fill="#153333" stroke="none"/><circle cx="-3" cy="-3" r="3.4" stroke="none" fill="white"/><ellipse cx="${i*8}" cy="25" rx="7.6" ry="4.8" fill="#f57b69" opacity=".85" stroke="none"/></g>`).join('')}
+<path d="M-14 -3Q0 12 14 -3" stroke="#422f26" stroke-width="3.6" stroke-linecap="round" fill="none"/><path d="M-5 -13v1m10-1v1" stroke-width="3.2" stroke-linecap="round"/><ellipse cy="-27" rx="6" ry="2" fill="white" opacity=".35" stroke="none"/></g>`;
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+$('defs').innerHTML=grad('padg','#b7db51','#52ab59')+grad('petal','#ff86a7','#fffbe4')+grad('green','#d9f584','#8ece4e')+grad('green2','#c5ed72','#80c64a')+grad('surf','#309fc1','#82dce3')+grad('yellow','#fff9ad','#ffcf5f')+grad('wood','#fce4a3','#eca456')+frog(0,'#ffbc46','#f4752d','#93401c')+frog(1,'#6be2c7','#13a993','#106259')+`
+<path id="hex" d="M0 -57.735L50 -28.868V28.868L0 57.735L-50 28.868V-28.868Z"/>
+<g id="pad"><path d="M0 0L53 -41A83 52 0 1 0 79 -16Z" fill="#236e55" opacity=".28" transform="translate(0 9)"/><path d="M0 0L53 -41A83 52 0 1 0 79 -16Z" fill="url(#padg)" stroke="#3d9c59" stroke-width="2.8"/><g fill="none" stroke-linecap="round"><path d="M-76 0Q-65 -34-13 -48" stroke="#d7ed79" stroke-width="4"/><path d="M0 0L-68 -12M0 0L-31 -38M0 0L15 -45M0 0L69 9M0 0L31 39M0 0L-25 41M0 0L-62 21" stroke="#498c3f" stroke-width="2" opacity=".42"/></g><g fill="#ecffdf"><ellipse cx="-45" cy="-16" rx="6" ry="4"/><ellipse cx="-35" cy="-21" rx="3" ry="2"/></g></g>
+<g id="lotus"><use href="#pad" transform="translate(0 20) scale(.73 .54)"/>${[-69,-34,0,34,69].map(a=>`<path d="M0 0Q-27 -26 0 -60Q27 -26 0 0Z" transform="translate(0 18) rotate(${a})" fill="url(#petal)" stroke="#d8617e" stroke-width="1.8"/>`).join('')}<ellipse cy="7" rx="15" ry="10" fill="#ffb734"/><path d="M-40 4Q-14 0 0 18Q14 0 40 4Q29 37 0 27Q-29 37 -40 4Z" fill="#fff1ef" stroke="#ef8b9b" stroke-width="2"/></g>
+<g id="rings" stroke="#eefffc" opacity=".58" fill="none" stroke-width="3" stroke-linecap="round"><path d="M-96 -12Q-113 -4-93 6T-29 19M39 16Q126 -1 83 -17M-58 -7Q-33 -16-7 -15"/><ellipse rx="67" ry="12" opacity=".68"/></g>
+<g id="koi" fill="#fff4ce"><path d="M21 -38Q37 -57 45 -41L26 -15M-7 -32Q-32 -29-23 -7L-7 -14M4 33Q-3 56-26 59L-16 38L-40 28Q-25 18 4 33"/><path d="M23 -53C72 -58 51 -8 14 4Q-1 10 2 36L-8 35Q-16 6 2 -16Q6 -42 23 -53"/><path fill="#ff9b54" d="M15 -45Q30 -53 48 -40Q54 -22 35 -18Q14 -14 15 -45M-2 -9Q10 -12 13 4L4 14L-9 7Z"/></g>
+<g id="vein" stroke="#569731" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".45">${many(6,i=>'<path transform="rotate('+60*i+')" d="M0 0V-42M0 -19L9 -27"/>')}<circle r="3.1" fill="#7eb447"/></g>
+<g id="waves" stroke="#deffff" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M-28 -5q14 -11 28 0t28 0M-21 9q10 -8 21 0t21 0"/></g>
+<g id="guard" fill="none" stroke="#326635" stroke-width="4" stroke-linecap="round"><rect x="-13" y="-3" width="26" height="21" rx="5"/><path d="M-8 -3V-9a8 8 0 1 1 16 0v6M0 6v4"/></g>
+<path id="tray" d="M-247 -428H247L495 0L247 428H-247L-495 0Z" stroke-linejoin="round"/>
+`;
+function landscape(){
+let w=innerWidth,h=innerHeight,m=w<760,s=Math.min(1.45,w/1260+.13);
+let art=(id,x,y,size,ang=0)=>use(id,'translate('+w*x+','+h*y+') rotate('+ang+') scale('+s*size+')');
+$('lake').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+
+many(57,i=>'<path d="M'+(w*(i*71%103)/103)+' '+(h*(i*31%79)/79)+'q12 -3 22 0t20 0" stroke="white" stroke-width="'+(2+i%3)+'" opacity=".23" stroke-linecap="round" fill="none"/>')+
+many(46,i=>'<circle cx="'+(w*(i*67%97)/97)+'" cy="'+(h*(i*49%83)/83)+'" r="'+(2+i%6)+'" stroke="white" stroke-width="2" fill="#d9fff4" fill-opacity=".35" opacity=".52"/>')+
+'<g opacity=".44">'+art('koi',.22,.22,1.15,32)+art('koi',.84,.73,.9,-18)+'</g>'+
+art('rings',.02,.23,1.5)+art('rings',.96,.26,1.3)+art('rings',.09,.87,1.92)+art('rings',.95,.95,2.2)+
+'<g class="drift">'+art('pad',.005,.20,1.26,22)+art('pad',.084,.24,.48,-22)+art('pad',.985,.215,1.37,160)+art('lotus',.967,.19,1.06)+art('pad',.924,.28,.44,100)+art('pad',.045,.86,1.73,10)+art('lotus',.056,.827,1.28)+art('pad',.128,.92,.76,43)+art('pad',.99,.9,1.85,202)+art('pad',.926,.81,.72,91)+'</g></svg>';
+}
+landscape();window.addEventListener('resize',landscape);
+const cells=[],map=new Map(),dirs=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];
+for(let r=-4;r<=4;r++){let col=0;for(let q=Math.max(-4,-4-r);q<=Math.min(4,4-r);q++){
+let i=cells.length;cells.push({q,r,i,x:100*(q+r/2),y:86.60254*r,label:String.fromCharCode(69+r)+(++col)});map.set(q+','+r,i)}}
+const rays=cells.map(({q,r})=>dirs.map(([a,b])=>[1,2,3,4].map(n=>map.get((q+n*a)+','+(r+n*b))).filter(j=>j!==undefined)));
+const start=[26,34],safe=new Set([30,...start,...start.flatMap(i=>rays[i].map(r=>r[0]))]);
+const names=['橙蛙','青蛙'],color=['#a9420a','#00665d'];
+const fresh=()=>({d:0,limit:0,initial:[],pos:start.slice(),water:[],steps:0,p:0,first:0,win:-1,prior:-1});
+let g=fresh(),past=[],busy=false,sound=false,ac,timer;
+function notify(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,1800)}
+function tone(n,len=.13,top=n*1.35,delay=0){if(!sound)return;try{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let osc=ac.createOscillator(),vol=ac.createGain(),t=ac.currentTime+delay;osc.type='sine';osc.connect(vol);vol.connect(ac.destination);osc.frequency.setValueAtTime(n,t);osc.frequency.exponentialRampToValueAtTime(top,t+len);vol.gain.setValueAtTime(.001,t);vol.gain.exponentialRampToValueAtTime(.11,t+.015);vol.gain.exponentialRampToValueAtTime(.001,t+len);osc.start(t);osc.stop(t+len+.02)}catch{}}
+$('audio').innerHTML=icon('off');$('audio').onclick=()=>{sound=!sound;$('audio').innerHTML=icon(sound?'on':'off');$('audio').title=sound?'关闭音效':'开启音效';$('audio').setAttribute('aria-label',$('audio').title);tone(500)};
+function phase(s){return !s.d?'roll':s.initial.length<2*s.d?'setup':s.win>=0?'over':s.limit?'jump':'throw'}
+function moves(s){
+const m=new Map(),state=phase(s);
+if(state==='setup')for(let {i} of cells){if(!safe.has(i)&&!s.water.includes(i))m.set(i,0)}
+if(state==='jump')for(let line of rays[s.pos[s.p]]){for(let k=0;k<line.length&&k<s.limit;k++){let i=line[k];if(!s.pos.includes(i)&&!s.water.includes(i)){m.set(i,k+1);break}}}
+return m
+}
+function advance(s,i){
+if(!moves(s).has(i))return false;
+if(phase(s)==='setup'){s.water.push(i);s.initial.push(i);s.p=1-s.p}
+else{s.water.push(s.pos[s.p]);s.pos[s.p]=i;s.p=1-s.p;s.steps++;s.limit=0;if(!moves({...s,limit:4}).size)s.win=1-s.p}
+return true
+}
+function changeSide(s){const h=fresh();h.d=s.d;h.water=s.initial.slice();h.initial=h.water.slice();h.first=h.p=1-s.first;h.pos=start.slice().reverse();h.prior=s.win;return h}
+const snapshot=s=>JSON.parse(JSON.stringify(s));
+function play(i){
+if(busy)return;
+let prev=snapshot(g),state=phase(g),d=moves(g).get(i);
+if(!advance(g,i)){
+if(state==='roll')notify('先掷一次四面骰，再布置荷塘');
+if(state==='throw')notify('轮到'+names[g.p]+'，请先掷骰');
+if(state==='setup')notify(safe.has(i)?'这里受保护，请选其他荷叶':'这里已经是水面了');
+if(state==='jump')notify('本回合最多跳 '+g.limit+' 格，请选亮起的数字');
+return}
+past.push(prev);render(prev);if(state==='setup')tone(590,.18,240);else tone(310,.18,440+d*105);
+if(g.win>=0)winSound()
+}
+function paintDie(v){
+$('dice').innerHTML='<ellipse cy="37" rx="38" ry="7" fill="#be904a" opacity=".23"/><path d="M0 -46L45 32H-45Z" stroke="#8f5019" stroke-linejoin="round" stroke-width="5" fill="url(#yellow)"/><path d="M0 -35L35 26H-35Z" stroke="#c77d24" stroke-linejoin="round" stroke-width="2" fill="none"/><text x="0" y="19" font-size="38" font-weight="1000" text-anchor="middle" fill="#6d3514">'+(v||'✦')+'</text>';
+$('dice').setAttribute('aria-label',v?'掷出 '+v+' 点':'四面骰')
+}
+// A regular tetrahedron. Each digit lives in the coordinate frame of its own face.
+const canvas=$('d4'),ctx=canvas.getContext('2d'),h4=Math.SQRT2/4;
+const verts=[[0,-1,h4],[Math.sqrt(3)/2,.5,h4],[-Math.sqrt(3)/2,.5,h4],[0,0,-3*h4]];
+const faces=[[0,1,2],[3,2,1],[3,0,2],[3,1,0]];
+const numbering=[[1,2,3,4],[2,1,4,3],[3,4,1,2],[4,3,2,1]];
+function drawD4(value,t){
+const a=4*Math.PI*t,b=.51*Math.sin(2*Math.PI*t),r=.24*Math.sin(3*Math.PI*t);
+const X=Math.cos(a),Y=Math.sin(a),B=Math.cos(b),C=Math.sin(b),U=Math.cos(r),V=Math.sin(r);
+const pts=verts.map(([x,y,z])=>{
+ const u=x*X+z*Y,v=z*X-x*Y,w=y*B-v*C;
+ return [u*U-w*V,w*U+u*V,v*B+y*C]
+});
+ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,720,720);
+const lift=.125*Math.sin(t*Math.PI),s=262+22*Math.sin(t*Math.PI);
+ctx.setTransform(s,0,0,s,360,385-lift*s);
+let nearest=0,largest=0;
+for(let i=0;i<4;i++){
+ const [A,B,C]=faces[i].map(n=>pts[n]);
+ const dx=(B[0]-C[0])/Math.sqrt(3),dy=(B[1]-C[1])/Math.sqrt(3);
+ const ux=(B[0]+C[0]-2*A[0])/3,uy=(B[1]+C[1]-2*A[1])/3;
+ const det=dx*uy-dy*ux;if(det<.0001)continue;
+ const num=numbering[value-1][i];if(det>largest){largest=det;nearest=num}
+ const cx=A[0]+ux,cy=A[1]+uy;
+ ctx.save();ctx.beginPath();ctx.moveTo(...A.slice(0,2));ctx.lineTo(...B.slice(0,2));ctx.lineTo(...C.slice(0,2));ctx.closePath();
+ ctx.lineJoin='round';ctx.strokeStyle='#73370e';ctx.lineWidth=.088;ctx.stroke();
+ const l=Math.max(0,Math.min(1,.55*det+.35-cx*.67-cy*.62));
+ const grad=ctx.createLinearGradient(-.5,-.82,.44,.65);
+ grad.addColorStop(0,'hsl(49 100% '+(40+52*l)+'%)');grad.addColorStop(.46,'hsl(42 100% '+(33+39*l)+'%)');grad.addColorStop(1,'hsl(27 97% '+(30+31*l)+'%)');ctx.fillStyle=grad;ctx.fill();
+ ctx.strokeStyle='#ffe099';ctx.lineWidth=.026;ctx.stroke();ctx.clip();
+ ctx.transform(dx,dy,ux,uy,cx,cy);
+ ctx.lineWidth=.017;ctx.strokeStyle='rgba(135,64,4,.53)';ctx.beginPath();ctx.moveTo(0,-.86);ctx.lineTo(.745,.43);ctx.lineTo(-.745,.43);ctx.closePath();ctx.stroke();
+ ctx.fillStyle='#ffeaab';ctx.font='1000 .76px Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+ ctx.fillText(num,0,.313);ctx.fillStyle='#633107';ctx.fillText(num,0,.288);
+ for(let k=0;k<3;k++){ctx.rotate(2*Math.PI/3);ctx.beginPath();ctx.arc(0,-.69,.037,0,Math.PI*2);ctx.fillStyle='#b76214';ctx.fill()}
+ ctx.restore();
+}
+return nearest
+}
+function applyRoll(s,v){
+ const state=phase(s);
+ if(state==='roll'){s.d=v;return}
+ if(state!=='throw')return;
+ s.limit=v;
+ if(!moves(s).size)s.win=1-s.p;
+}
+function winSound(){[523,659,784,1046].forEach((n,j)=>tone(n,.24,n,.12*j+.2))}
+let series=[];
+function roll(){
+ const stage=phase(g),init=stage==='roll';
+ if(busy||(!init&&stage!=='throw'))return;
+ busy=true;$('toast').hidden=true;$('app').inert=true;
+ const v=init?1+Math.floor(Math.random()*4):(series[g.steps]??=1+Math.floor(Math.random()*4));
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const overlay=$('toss');overlay.hidden=false;
+ $('thrower').textContent=init?'开局布阵':names[g.p]+'掷骰';
+ $('result').textContent='掷骰中…';
+ const duration=reduced?0:1210;
+ let last,elapsed=0,click=0;
+ drawD4(v,0);
+ function frame(now){
+   last??=now;
+   elapsed+=Math.min(58,now-last);last=now;
+   const p=duration?Math.min(1,elapsed/duration):1;
+   const t=1-Math.pow(1-p,1.8);
+   const shown=drawD4(v,t);
+   if(t*6>=click&&p<1){tone(350+40*click,.07,210);click++}
+   if(p<1){requestAnimationFrame(frame);return}
+   applyRoll(g,shown);
+   $('result').textContent=shown+' 点，'+(init?'每人翻 '+shown+' 片':g.win>=0?'没有可跳的荷叶':'最多跳 '+shown+' 格');
+   tone(560,.18,880);
+   setTimeout(()=>{busy=false;overlay.hidden=true;$('app').inert=false;render();if(g.win>=0)winSound()},reduced?440:710)
+ }
+ requestAnimationFrame(frame)
+}
+
+const tray='<g stroke-linejoin="round"><use href="#tray" y="12" fill="#ab652e" stroke="#99582d" stroke-width="24"/><use href="#tray" y="5" fill="#da8b3f" stroke="#da8b3f" stroke-width="24"/><use href="#tray" fill="url(#wood)" stroke="url(#wood)" stroke-width="24"/><use href="#tray" fill="none" stroke="#fff0bb" stroke-width="4" y="-7"/><use href="#tray" transform="scale(.956)" fill="#5abfbe" stroke="#9e6039" stroke-width="6"/></g>';
+function render(prev){
+$('toast').hidden=true;
+let state=phase(g),setup=state==='setup',jump=state==='jump',end=state==='over',ready=state==='roll',waiting=state==='throw',m=moves(g),p=g.p,n=names[p],water=g.water;
+let note,help,act='';
+if(ready){note='掷骰布阵';help='先掷骰决定翻叶数，布阵后每回合再掷骰。';act='掷四面骰'}
+if(setup){note=g.d+' 点，轮到'+n+'翻叶';help='点一片荷叶，把它翻成水面。有锁的不能翻。'}
+if(waiting){note=n+'掷骰';help='第 '+(g.steps+1)+' 手，掷到几点，最多就能跳几格。';act='掷四面骰'}
+if(jump){note=n+' · 最多跳 '+g.limit+' 格';help='点亮起的数字。可跨水和对手，只能落在第一片空叶。'}
+if(end){note=names[g.win]+'赢了！';help=n+(g.limit?'掷出 '+g.limit+' 点，够不到空叶。':'四格内无处可跳。');if(g.prior<0){act='换先复赛';help+='复赛交换先手。'}else{note=g.prior===g.win?names[g.win]+'两局全胜！':'双方打平！';help=names[g.win]+'赢下第二局。两局比分 '+(+(g.prior===0)+(g.win===0))+' ∶ '+(+(g.prior===1)+(g.win===1))+'（橙 ∶ 青）。';act='再来一场'}}
+$('status').textContent=note;$('status').style.color=ready?'#123f39':end&&g.prior>=0&&g.prior!==g.win?'#123f39':color[end?g.win:p];
+$('hint').textContent=help;
+$('action').hidden=!act;$('action').textContent=act;$('action').disabled=false;$('undo').disabled=!past.length;$('restart').disabled=ready;
+paintDie(setup?g.d:g.limit);$('dice').classList.toggle('live',ready||waiting);
+if(end)$('dice').innerHTML='<text x="0" y="0" text-anchor="middle" font-size="48" font-weight="900" fill="#124f40">'+g.steps+'</text><text x="0" y="33" text-anchor="middle" font-size="24" font-weight="bold" fill="#32625b">步</text>';
+if(end)$('dice').setAttribute('aria-label',g.steps+' 步');
+for(let t=0;t<2;t++){
+let el=$('p'+t),turn=ready?false:end?g.win===t:p===t;
+let label=ready?(t?'后手':'先手'):setup?('还需翻 '+(g.d-g.initial.filter((_,i)=>i%2===t).length)+' 片'):end?(t===g.win?'本局获胜':'本局落败'):turn?waiting?'待掷骰':m.size+' 个落点':g.prior<0?'等待中':'复赛中';
+el.classList.toggle('active',turn);
+el.innerHTML='<svg viewBox="-88 -82 176 148" aria-hidden="true">'+use('rings','translate(0 38) scale(.88)')+use('pad','translate(0 27) scale(.93 .59)')+use('frog'+t,'translate(0 -17) scale(1.2)')+'</svg><b>'+names[t]+'</b><span>'+label+'</span>';
+}
+$('surface').innerHTML=tray+cells.map(({i,x,y,label})=>{
+let wet=water.includes(i),locked=setup&&safe.has(i),hit=m.has(i),target=jump&&hit,f=g.pos.indexOf(i),selected=f===p&&(jump||waiting);
+let fill=wet?'surf':target?'yellow':(i*13%5<2?'green':'green2');
+let info=f>=0?names[f]:target?'可跳 '+m.get(i)+' 格':wet?'水面':locked?'受保护':setup?'可翻荷叶':'荷叶';
+let mark=wet?use('waves'):f>=0||target||locked?'':use('vein','rotate('+((i*71)%6*60)+')');
+if(target)mark='<circle r="30" fill="'+color[p]+'" stroke="#fffbe8" stroke-width="3"/><text fill="white" font-size="40" font-weight="900" y="14" text-anchor="middle">'+m.get(i)+'</text>';
+if(locked&&f<0)mark='<use href="#hex" fill="#295b41" opacity=".25"/>'+use('guard');
+if(wet&&prev&&!prev.water.includes(i))mark+='<g class="splash"><ellipse rx="32" ry="23" fill="none" stroke="white" stroke-width="4"/></g>';
+return `<g data-i="${i}" transform="translate(${x} ${y})" aria-label="${label} ${info}" ${hit?'role="button" class="hit" tabindex="0"':'role="img"'}><use class="face" href="#hex" fill="url(#${fill})" stroke="${wet?'#26758d':'#50853e'}" stroke-width="2.6"/><path d="M-47 26V-27L0 -54L47 -27" fill="none" stroke="#ffffc3" opacity=".54" stroke-width="3.6"/><path d="M-48 26L0 54L48 26" fill="none" stroke="#154635" opacity=".17" stroke-width="5"/>${mark}${selected||target?'<use href="#hex" transform="scale(.925)" fill="none" stroke="'+color[p]+'" stroke-width="6"/>':''}</g>`
+}).join('');
+$('pawns').innerHTML=g.pos.map((i,t)=>{let c=cells[i],before=prev&&cells[prev.pos[t]],fly=before&&i!==before.i,off=fly?'class="hop" style="--x:'+(before.x-c.x)+'px;--y:'+(before.y-c.y)+'px"':'';return '<g transform="translate('+c.x+' '+c.y+')"><g '+off+'>'+use('frog'+t,'scale(.88)')+'</g></g>'}).join('');
+}
+$('surface').onclick=e=>{let a=e.target.closest('[data-i]');if(a)play(+a.dataset.i)};
+$('surface').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(+e.target.dataset.i);document.querySelector('.hit:not([hidden])')?.focus({preventScroll:true})}};
+function reset(s=fresh()){if(busy)return;if(!s.d)series=[];past=[];g=s;render()}
+$('action').onclick=()=>{if(busy)return;if(['roll','throw'].includes(phase(g)))roll();else if(g.win>=0)reset(g.prior<0?changeSide(g):fresh())};
+$('dice').onclick=roll;
+$('undo').onclick=()=>{if(!busy&&past.length) {g=past.pop();render();tone(450,.1,320)}};
+const modal=$('dialog'),close=()=>modal.close();
+function openBox(title,html){$('modalTitle').textContent=title;$('content').innerHTML=html;modal.showModal()}
+document.querySelector('.close').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal&&e.clientY<modal.getBoundingClientRect().top)close()});
+$('restart').onclick=()=>{openBox('重新开始','<p>这会清除当前棋局和悔棋记录。</p>'+(g.initial.length===2*g.d?'<button id="same" class="minor">按原布局重玩本局</button>':'')+'<button id="new" class="main">重新掷骰布阵</button>');$('new').onclick=()=>{close();reset()};if($('same'))$('same').onclick=()=>{close();reset({...fresh(),first:g.first,p:g.first,prior:g.prior,pos:g.first?start.slice().reverse():start.slice(),d:g.d,initial:g.initial.slice(),water:g.initial.slice()})}};
+$('help').onclick=()=>{openBox('荷塘跳跳棋 · 双人同屏',`<p><strong>先掷骰布阵。</strong> 橙蛙先翻，两人轮流把一片荷叶翻成水面，直到每人都翻够骰面点数。起点旁和正中间的荷叶受保护。</p>
+<p><strong>每回合先掷骰，再跳一次。</strong> 四面骰停下时，看正对你的数字。掷到几点，最多跳几格，也可以少跳。沿一个方向直线跳到第一片空叶，途中可以跨过水面和对手。</p>
+<div id="demo"><svg viewBox="-60 -62 524 124"><use href="#hex" fill="#aacf56"/><use href="#frog0" transform="scale(.9)"/><use href="#hex" x="100" fill="#459cbd"/><use href="#waves" x="100"/><use href="#hex" x="200" fill="#aacf56"/><use href="#frog1" x="200"/><use href="#hex" x="300" fill="#ffd560"/><text x="300" y="17" font-size="50" text-anchor="middle" font-weight="900" fill="#8f3915">3</text><use href="#hex" x="400" fill="#aacf56"/><use href="#vein" x="400"/></svg>掷出 3 或 4 点时，橙蛙可以跳到第 3 格。</div>
+<p><strong>跳走，脚下的荷叶就沉了。</strong> 越过的格子保持原样。掷骰后够不到空叶就输。如果 4 格内没有落点，直接判负。悔棋保留点数。</p><p><strong>换先复赛。</strong> 保留布阵和各手点数，互换起点，由青蛙先跳。各胜一局算平局。</p><button class="main" id="ok">回到荷塘</button>`);$('ok').onclick=close};
+$('share').onclick=async()=>{
+let url=location.protocol.startsWith('http')?location.origin+location.pathname:'https://lilyhop-61.boundlessspark256.chatgpt.site';
+if(!url.startsWith('https://')&&!url.startsWith('http://')){notify('可把这份 HTML 文件发给朋友试玩');return}
+if(navigator.share)try{await navigator.share({title:'荷塘跳跳棋',text:'来玩一局荷塘跳跳棋吧！',url});return}catch(e){if(e.name==='AbortError')return}
+openBox('分享给朋友','<p>把网址发给朋友，他们可以在自己的设备上开一局。每局由两人共用一块屏幕。</p><input readonly id="link" aria-label="游戏网址"><button class="main" id="copy">复制游戏链接</button>');
+$('link').value=url;$('link').onclick=()=>$('link').select();$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);close();notify('已复制游戏链接')}catch{$('link').select();$('copy').textContent='请长按或按 Ctrl+C 复制'}};
+};
+render();
+</script></body></html>
